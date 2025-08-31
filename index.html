@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,600;0,700;1,300;1,600;1,700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #1a202c; /* Dark background */
+            color: #e2e8f0; /* Light text color */
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1100px;
+        }
+        .section-title {
+            position: relative;
+            display: inline-block;
+            padding-bottom: 0.75rem;
+            color: #fff;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 75px;
+            height: 4px;
+            background-color: #4c51bf; /* Accent color */
+            border-radius: 9999px;
+        }
+        .card {
+            background-color: #2d3748; /* Dark card background */
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+        }
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+        .project-card {
+            background-color: #4a5568; /* Slightly lighter project card */
+        }
+        /* Modal styles */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .modal-content {
+            background-color: #2d3748;
+            padding: 2.5rem;
+            border-radius: 1.5rem;
+            max-width: 800px;
+            width: 90%;
+            height: 90%;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+        .modal-close-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            font-size: 2rem;
+            color: #cbd5e0;
+            cursor: pointer;
+        }
+        .preview-iframe {
+            flex-grow: 1; /* Make iframe take up remaining space */
+            width: 100%;
+            border: none;
+            background-color: #f7fafc; /* Light background for the preview */
+            border-radius: 0.75rem;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-12">
+    <!-- Header with sticky navigation bar -->
+    <header class="bg-gray-800 text-white shadow-lg sticky top-0 z-50">
+        <nav class="container mx-auto flex justify-between items-center p-4">
+            <a href="#" class="text-xl font-light text-white italic">Menna Mohamed Zaki</a>
+            <ul class="hidden md:flex space-x-6 text-lg">
+                <li><a href="#about" class="text-gray-300 hover:text-white transition-colors italic">About</a></li>
+                <li><a href="#projects" class="text-gray-300 hover:text-white transition-colors italic">Projects</a></li>
+                <li><a href="#skills" class="text-gray-300 hover:text-white transition-colors italic">Skills</a></li>
+                <li><a href="#contact" class="text-gray-300 hover:text-white transition-colors italic">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container mx-auto">
+        <!-- Main Hero Section -->
+        <section class="text-center py-24 rounded-3xl mb-12 bg-cover bg-center shadow-2xl text-white relative" style="background-image: url('https://marketplace.canva.com/MADXG19uuY8/1/thumbnail_large-1/canva-the-moon-MADXG19uuY8.jpg');">
+            <!-- Overlay to make text readable -->
+            <div class="absolute inset-0 bg-black opacity-50 rounded-3xl"></div>
+            <div class="relative z-10">
+                <h1 class="text-4xl md:text-5xl font-light mb-2 italic">Hello, I'm Menna Mohamed Zaki</h1>
+                <p class="text-xl md:text-2xl font-light opacity-80 italic">Software Engineer | Flutter & Web Developer | Embedded Systems Enthusiast</p>
+            </div>
+        </section>
+
+        <!-- About Me Section -->
+        <section id="about" class="mb-16 mt-16">
+            <div class="card p-12 md:p-16 flex flex-col md:flex-row-reverse md:items-center md:space-x-8 md:space-x-reverse">
+                <!-- Personal Photo -->
+                <div class="w-40 h-40 mx-auto md:mx-0 rounded-full overflow-hidden mb-6 md:mb-0 border-4 border-indigo-400 shadow-xl flex-shrink-0">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT-EeD12yjT1zzLZ0nycdU5xuoiAsQiQmXz1Q&s" alt="Personal Photo" class="w-full h-full object-cover">
+                </div>
+                <!-- About Me Text -->
+                <div class="md:flex-grow">
+                    <h2 class="section-title text-4xl font-bold mb-10 italic">About Me</h2>
+                    <p class="text-gray-300 italic">
+                        I am Menna Mohamed Zaki, I am an artificial intelligence student at the Arab Open University. I have experience in C++, Python, Math, HTML, and CSS. I am now learning AI and Machine Learning, and I strive to learn everything new.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="mb-16">
+            <h2 class="section-title text-4xl font-bold mb-10 italic">My Skills</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+                <!-- Skill Card 1: Front-end -->
+                <div class="card p-8 text-center">
+                    <!-- New Icon: A clear representation of a browser window with code brackets -->
+                    <svg class="h-12 w-12 mx-auto mb-4 text-indigo-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4V8h16v10zM17 12h-2v2h2v-2zm-4 0h-2v2h2v-2zm-4 0H7v2h2v-2z"/>
+                    </svg>
+                    <h3 class="text-xl font-semibold mb-2 text-white italic">Front-end Development</h3>
+                    <p class="text-gray-400 text-sm italic">HTML, CSS, JavaScript, React, Vue.js, Tailwind CSS</p>
+                </div>
+                <!-- Skill Card 2: Back-end -->
+                <div class="card p-8 text-center">
+                    <!-- New Icon: Server rack icon -->
+                    <svg class="h-12 w-12 mx-auto mb-4 text-indigo-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM8 4h6v2H8V4zm0 4h6v2H8V8zm0 4h6v2H8v-2zm0 4h6v2H8v-2z"/>
+                    </svg>
+                    <h3 class="text-xl font-semibold mb-2 text-white italic">Back-end Development</h3>
+                    <p class="text-gray-400 text-sm italic">Node.js, Express, Python, Django, SQL, MongoDB</p>
+                </div>
+                <!-- Skill Card 3: Databases -->
+                <div class="card p-8 text-center">
+                    <!-- New Icon: Stack of cylinders, classic database symbol -->
+                    <svg class="h-12 w-12 mx-auto mb-4 text-indigo-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M22 6h-2c0-2.21-1.79-4-4-4s-4 1.79-4 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zM6 8v2h2V8H6zm0 4v2h2v-2H6zm0 4v2h2v-2H6zm4-8v2h2V8h-2zm0 4v2h2v-2h-2zm0 4v2h2v-2h-2zm4-8v2h2V8h-2zm0 4v2h2v-2h-2zm0 4v2h2v-2h-2zm4-8v2h2V8h-2zm0 4v2h2v-2h-2zm0 4v2h2v-2h-2z"/>
+                    </svg>
+                    <h3 class="text-xl font-semibold mb-2 text-white italic">Databases</h3>
+                    <p class="text-gray-400 text-sm italic">MySQL, PostgreSQL, MongoDB, Firebase</p>
+                </div>
+                <!-- Skill Card 4: DevOps/Cloud -->
+                <div class="card p-8 text-center">
+                    <!-- New Icon: A simple, bold cloud icon -->
+                    <svg class="h-12 w-12 mx-auto mb-4 text-indigo-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M19.35 10.04C18.67 6.59 15.64 4 12 4c-3.72 0-6.75 3.03-6.75 6.75C3.39 10.04 2 11.53 2 13.5c0 2.21 1.79 4 4 4h13c2.21 0 4-1.79 4-4s-1.79-4-4-4z"/>
+                    </svg>
+                    <h3 class="text-xl font-semibold mb-2 text-white italic">Cloud & DevOps</h3>
+                    <p class="text-gray-400 text-sm italic">Docker, Git, GitHub, AWS, Heroku, Vercel</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="mb-16">
+            <h2 class="section-title text-4xl font-bold mb-10 italic">My Projects</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project Card 1: E-commerce Platform -->
+                <div class="project-card card p-6" data-project-id="ecommerce">
+                    <!-- New Icon: Shopping cart -->
+                    <svg class="h-10 w-10 mb-4 text-indigo-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.44C4.9 17.15 6 18 7.5 18H19v-2H7.42c-.18 0-.33-.14-.33-.33L6.44 14.15l9.28-4.71c.7-.36 1.5-.02 1.84.72.35.74.02 1.5-.72 1.84L10 13l2 4h6c1.1 0 2-.9 2-2v-4c0-.73-.44-1.39-1.1-1.67L19.4 7H8.53l-4.72-2H1v-2z"/>
+                    </svg>
+                    <h3 class="text-2xl font-bold mb-2 text-white italic">E-commerce Platform</h3>
+                    <p class="text-gray-300 text-sm mb-4 italic">
+                        A fully functional e-commerce website with user authentication, product management, and a secure payment gateway.
+                        <br>
+                        **Technologies:** React, Node.js, Express, MongoDB
+                    </p>
+                </div>
+                <!-- Project Card 2: Real-Time Chat App -->
+                <div class="project-card card p-6" data-project-id="chat-app">
+                    <!-- New Icon: A chat bubble -->
+                    <svg class="h-10 w-10 mb-4 text-indigo-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/>
+                    </svg>
+                    <h3 class="text-2xl font-bold mb-2 text-white italic">Real-Time Chat App</h3>
+                    <p class="text-gray-300 text-sm mb-4 italic">
+                        A real-time chat application for private and group messaging, built with a focus on fast and secure communication.
+                        <br>
+                        **Technologies:** React, Firebase, Tailwind CSS
+                    </p>
+                </div>
+                 <!-- Project Card 3: Social Media Dashboard -->
+                <div class="project-card card p-6" data-project-id="social-dashboard">
+                    <!-- New Icon: A bar chart -->
+                    <svg class="h-10 w-10 mb-4 text-indigo-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/>
+                    </svg>
+                    <h3 class="text-2xl font-bold mb-2 text-white italic">Social Media Dashboard</h3>
+                    <p class="text-gray-300 text-sm mb-4 italic">
+                        A dashboard for managing social media accounts, with features for scheduling posts, tracking analytics, and engaging with followers.
+                        <br>
+                        **Technologies:** Vue.js, Node.js, RESTful API
+                    </p>
+                </div>
+                 <!-- Project Card 4: Portfolio Website -->
+                <div class="project-card card p-6" data-project-id="portfolio">
+                    <!-- New Icon: A personal profile/user icon -->
+                    <svg class="h-10 w-10 mb-4 text-indigo-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.29-6-3.22.03-1.99 4.04-3.08 6-3.08s5.97 1.09 6 3.08c-1.29 1.93-3.5 3.22-6 3.22z"/>
+                    </svg>
+                    <h3 class="text-2xl font-bold mb-2 text-white italic">Portfolio Website</h3>
+                    <p class="text-gray-300 text-sm mb-4 italic">
+                        A personal portfolio website showcasing projects, skills, and a professional resume.
+                        <br>
+                        **Technologies:** HTML, CSS, JavaScript, Tailwind CSS
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="mb-16">
+            <div class="card p-12 md:p-16 text-center">
+                <h2 class="section-title text-4xl font-bold mb-10 italic">Get in Touch</h2>
+                <div class="flex flex-wrap justify-center gap-8">
+                    <a href="mailto:mennazaky005@gmail.com" class="text-gray-300 hover:text-white transition-colors flex items-center italic">
+                         <svg class="h-10 w-10 mr-2 text-indigo-400" fill="currentColor" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4L12 13 4 8V6l8 5 8-5v2z"/></svg>
+                        <span class="text-lg italic">mennazaky005@gmail.com</span>
+                    </a>
+                    <a href="https://github.com/dashboard" target="_blank" class="text-gray-300 hover:text-white transition-colors flex items-center italic">
+                         <svg class="h-10 w-10 mr-2 text-indigo-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.5a.75.75 0 00.17-.03.75.75 0 00.58-.72v-2.3c-2.88.63-3.49-1.39-3.49-1.39a2.76 2.76 0 00-1.18-1.55c-.96-.65-.08-.63-.08-.63a2.18 2.18 0 011.63 1.09 2.18 2.18 0 001.62 1.09 2.18 2.18 0 01.65-1.36c-2.4-.27-4.92-1.2-4.92-5.38a4.16 4.16 0 011.08-2.9c-.1-.27-.47-1.37.1-2.85a4.34 4.34 0 013.16.89c.8-.23 1.65-.34 2.5-.34.85 0 1.7.11 2.5.34a4.34 4.34 0 013.16-.89c.57 1.48.2 2.58.1 2.85a4.16 4.16 0 011.08 2.9c0 4.18-2.52 5.11-4.92 5.38a2.18 2.18 0 01.65 1.36v2.3c0 .35.2.66.58.72a.75.75 0 00.17.03C19.13 20.17 22 16.42 22 12c0-5.52-4.48-10-10-10z"/></svg>
+                        <span class="text-lg italic">GitHub</span>
+                    </a>
+                    <!-- Add more social media links here -->
+                </div>
+            </div>
+        </section>
+    </div>
+</body>
+</html>
